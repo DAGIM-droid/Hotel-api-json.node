@@ -1,0 +1,1 @@
+# Hotel-api-json.node
