@@ -3,11 +3,11 @@ Hotel Reservation and Billing System
 
 1.Team Members
 
--  1: [Dagim Moges.        RCD/1708/2017]
--  2: [Estifanos Meles.    RCD/0598/2017]
--  3: [Natan Tariku.       RCD/0619/2017]
--  4: [Hailu Assefa.       RCD/0599/2017]
--  5: [Sudies Bahiru.      RCD/0634/2017]
+- 1: [Dagim Moges.        RCD/1708/2017]
+- 2: [Estifanos Meles.    RCD/0598/2017]
+- 3: [Natan Tariku.       RCD/0619/2017]
+- 4: [Hailu Assefa.       RCD/0599/2017]
+- 5: [Sudies Bahiru.      RCD/0634/2017]
 
 
 2. Project Description
@@ -42,26 +42,26 @@ The system helps hotel staff manage rooms, guest reservations, payments, and bil
 
 5. Project Pages
 
-. Login Page
-. Guest Registration Page
-. Dashboard
-. Rooms Page
-. Room Details and Management Page
-. Room Types Page
-. Reservations Page
-. Guest Management Page
-. Payments Page
-. Profile and Password Page
+-Login Page
+-Guest Registration Page
+-Dashboard
+-Rooms Page
+-Room Details and Management Page
+-Room Types Page
+-Reservations Page
+-Guest Management Page
+-Payments Page
+-Profile and Password Page
 
 
-6. Installation and Running
+7. Installation and Running
 
-. Install Node.js and XAMPP.
-. Start MySQL using XAMPP.
-. Import the provided database SQL file into phpMyAdmin.
-. Install backend dependencies using "npm install".
-. Follow the backend README instructions to configure and start the API.
-. Open the frontend using a local development server.
+-Install Node.js and XAMPP.
+-Start MySQL using XAMPP.
+-Import the provided database SQL file into phpMyAdmin.
+-Install backend dependencies using "npm install".
+-Follow the backend README instructions to configure and start the API.
+-Open the frontend using a local development server.
 
 7. Team planned Extensions
 
@@ -70,8 +70,8 @@ The system helps hotel staff manage rooms, guest reservations, payments, and bil
 
 8. Project Status
 
-Currently under development.
+-Currently under development.
 
 9. AI Usage Declaration
 
-We may use AI tools for learning, debugging, and guidance. All final implementation and project decisions are reviewed and completed by the group members.
+-We may use AI tools for learning, debugging, and guidance. All final implementation and project decisions are reviewed and completed by the group members.
