@@ -1,5 +1,4 @@
-# Hotel-api-json.node
-Hotel Reservation and Billing System
+# Hotel Reservation and Billing System 
 
 1.Team Members
 
