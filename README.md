@@ -42,26 +42,26 @@ The system helps hotel staff manage rooms, guest reservations, payments, and bil
 
 5. Project Pages
 
-1. Login Page
-2. Guest Registration Page
-3. Dashboard
-4. Rooms Page
-5. Room Details and Management Page
-6. Room Types Page
-7. Reservations Page
-8. Guest Management Page
-9. Payments Page
-10. Profile and Password Page
+. Login Page
+. Guest Registration Page
+. Dashboard
+. Rooms Page
+. Room Details and Management Page
+. Room Types Page
+. Reservations Page
+. Guest Management Page
+. Payments Page
+. Profile and Password Page
 
 
 6. Installation and Running
 
-1. Install Node.js and XAMPP.
-2. Start MySQL using XAMPP.
-3. Import the provided database SQL file into phpMyAdmin.
-4. Install backend dependencies using "npm install".
-5. Follow the backend README instructions to configure and start the API.
-6. Open the frontend using a local development server.
+. Install Node.js and XAMPP.
+. Start MySQL using XAMPP.
+. Import the provided database SQL file into phpMyAdmin.
+. Install backend dependencies using "npm install".
+. Follow the backend README instructions to configure and start the API.
+. Open the frontend using a local development server.
 
 7. Team planned Extensions
 
