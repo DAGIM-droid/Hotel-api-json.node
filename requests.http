@@ -1,0 +1,246 @@
+# Hotel Reservation and Billing API — ready-made requests for the VS Code "REST Client" extension
+#
+# How to use:
+#   1. Install the "REST Client" extension in VS Code (search for it in Extensions).
+#   2. Start the API (npm start in the project folder).
+#   3. Click "Send Request" above any request below. Read the response in the panel that opens.
+#   4. Run the login request(s) near the top FIRST — every later request reuses their tokens.
+#
+# Requests marked "expect: 4xx" are examples of requests that are SUPPOSED to be refused.
+
+@base = http://localhost:3000/api
+
+### Log in as the admin (created by npm run seed-admin)
+# @name adminLogin
+POST {{base}}/auth?action=login
+Content-Type: application/json
+
+{ "username": "admin", "password": "Admin@12345" }
+
+### Create a guest account (run once — change the name if you run it again)
+POST {{base}}/auth?action=register
+Content-Type: application/json
+
+{"username": "guest1", "email": "guest1@example.com", "password": "password123"}
+
+### Log in as that guest
+# @name userLogin
+POST {{base}}/auth?action=login
+Content-Type: application/json
+
+{"username": "guest1", "password": "password123"}
+
+
+### ======== Public: rooms ========
+
+### List room types and nightly rates
+GET {{base}}/room-types
+
+### List rooms (paginated)
+GET {{base}}/rooms
+
+### Only Deluxe rooms
+GET {{base}}/rooms?room_type=Deluxe
+
+### Rooms free for a date range
+GET {{base}}/rooms?check_in=2030-01-10&check_out=2030-01-12
+
+### One room
+GET {{base}}/rooms?id=1
+
+
+### ======== Your profile ========
+
+### View your profile
+GET {{base}}/auth?action=profile
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### Profile without a token is refused
+# expect: 401
+GET {{base}}/auth?action=profile
+
+
+### ======== Reservations (user) ========
+
+### Reserve room 1 for 4 nights
+# @name res1
+POST {{base}}/reservations
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "room_id": 1,
+  "check_in": "2030-03-01",
+  "check_out": "2030-03-05"
+}
+
+### The same dates again are refused
+# expect: 409
+POST {{base}}/reservations
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "room_id": 1,
+  "check_in": "2030-03-03",
+  "check_out": "2030-03-07"
+}
+
+### Checking in the day the first stay ends is fine
+# @name res2
+POST {{base}}/reservations
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "room_id": 1,
+  "check_in": "2030-03-05",
+  "check_out": "2030-03-08"
+}
+
+### Your reservations
+GET {{base}}/reservations
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### One reservation
+GET {{base}}/reservations?id={{res1.response.body.id}}
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### Cancel the second one
+PUT {{base}}/reservations?id={{res2.response.body.id}}&action=cancel
+Authorization: Bearer {{userLogin.response.body.token}}
+
+
+### ======== Admin: check-in, payment, check-out ========
+
+### All reservations
+GET {{base}}/reservations
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Check the guest in
+PUT {{base}}/reservations?id={{res1.response.body.id}}&action=check-in
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Record a payment
+POST {{base}}/payments?reservation_id={{res1.response.body.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "amount": 240,
+  "payment_method": "card"
+}
+
+### The guest sees the payment
+GET {{base}}/payments?reservation_id={{res1.response.body.id}}
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### Check the guest out
+PUT {{base}}/reservations?id={{res1.response.body.id}}&action=check-out
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### A guest cannot record a payment
+# expect: 403
+POST {{base}}/payments?reservation_id={{res1.response.body.id}}
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "amount": 1,
+  "payment_method": "cash"
+}
+
+
+### ======== Admin: room types and rooms ========
+
+### Add a room type
+# @name newType
+POST {{base}}/room-types
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "type_name": "Penthouse",
+  "price_per_night": 300,
+  "description": "Top floor"
+}
+
+### Add a room
+# @name newRoom
+POST {{base}}/rooms
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "room_number": "901",
+  "room_type_id": "{{newType.response.body.id}}"
+}
+
+### Put it under maintenance
+PUT {{base}}/rooms?id={{newRoom.response.body.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "room_number": "901",
+  "room_type_id": "{{newType.response.body.id}}",
+  "status": "maintenance"
+}
+
+
+### ======== Admin: user management ========
+
+### List users (the admin account is never included)
+GET {{base}}/users
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### View one user
+GET {{base}}/users?id={{userLogin.response.body.user.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Suspend that user
+PUT {{base}}/users?id={{userLogin.response.body.user.id}}&action=suspend
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Reactivate that user
+PUT {{base}}/users?id={{userLogin.response.body.user.id}}&action=activate
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### A normal user cannot list users
+# expect: 403
+GET {{base}}/users
+Authorization: Bearer {{userLogin.response.body.token}}
+
+
+### ======== Statistics (admin only) ========
+
+### Site statistics
+GET {{base}}/statistics
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### A normal user cannot read statistics
+# expect: 403
+GET {{base}}/statistics
+Authorization: Bearer {{userLogin.response.body.token}}
+
+
+### ======== Your own account ========
+
+### Change your password
+PUT {{base}}/auth?action=change-password
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "current_password": "password123",
+  "new_password": "newpassword1"
+}
+
+### Log out (the token stops working afterwards)
+POST {{base}}/auth?action=logout
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### The old token is now rejected
+# expect: 401
+GET {{base}}/auth?action=profile
+Authorization: Bearer {{userLogin.response.body.token}}
